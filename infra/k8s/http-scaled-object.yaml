@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: loving-kailash-a32cc64ea9-scaler
+  namespace: apps-dev
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /eu-central-1-backstractelb-476cdc-coll-2c38d2bb567f4b839cc85f7eecc56682/ # e.g. /infallible-naveen-... loving-kailash-a32cc64ea9/
+  scaleTargetRef:
+    name: loving-kailash-a32cc64ea9-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: loving-kailash-a32cc64ea9-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
